@@ -1,0 +1,45 @@
+# Trois programmes sur la même machine : l'assistant IA, n8n et la porte d'entrée HTTPS.
+name: accessim
+
+services:
+  assistant:
+    build:
+      context: ..
+      dockerfile: deploiement/Dockerfile
+    env_file: .env
+    environment:
+      PORT: "3000"
+    restart: unless-stopped
+
+  n8n:
+    image: n8nio/n8n:3.7.6
+    environment:
+      N8N_HOST: flux.accessimai.com
+      N8N_PORT: "5678"
+      N8N_PROTOCOL: https
+      N8N_WEBHOOK_URL: https://flux.accessimai.com/
+      N8N_EDITOR_BASE_URL: https://flux.accessimai.com/
+      N8N_PROXY_HOPS: "1"
+      N8N_ENFORCE_SETTINGS_FILE_PERMISSIONS: "true"
+      GENERIC_TIMEZONE: Europe/Paris
+      TZ: Europe/Paris
+    volumes:
+      - n8n_data:/home/node/.n8n
+    restart: unless-stopped
+
+  porte:
+    image: caddy:2-alpine
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    restart: unless-stopped
+
+# Les données de n8n et les certificats restent ici, même après un redémarrage.
+volumes:
+  n8n_data:
+  caddy_data:
+  caddy_config:
