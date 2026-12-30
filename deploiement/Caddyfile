@@ -6,3 +6,8 @@ api.accessimai.com {
 flux.accessimai.com {
 	reverse_proxy n8n:5678
 }
+
+# RiskAct AI : son serveur est installé à part, par son propre installer.sh.
+riskact-api.accessimai.com {
+	reverse_proxy riskact:8000
+}
