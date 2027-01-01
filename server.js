@@ -16,7 +16,7 @@ app.get("/", (req, res) => {
 app.post("/chat", async (req, res) => {
   try {
     const apiKey = process.env.OPENAI_API_KEY;
-    const model = process.env.OPENAI_MODEL || "gpt-4.1-mini";
+    const model = process.env.OPENAI_MODEL || "gpt-5.4-mini";
 
     if (!apiKey) {
       return res.status(500).json({
@@ -84,7 +84,7 @@ Règles :
 
 Contact :
 Ville : Besançon
-Email : fayemouhamadoulatyr@gmail.com
+Email : contact@accessimai.com
 Téléphone : 06 41 93 33 63
 Appel, seulement si le visiteur le demande : https://calendly.com/fayelatyr61/30min
 
@@ -107,7 +107,7 @@ ${message}
           { role: "system", content: "Tu es un assistant commercial d'Accessim AI." },
           { role: "user", content: prompt }
         ],
-        max_tokens: 500,
+        max_completion_tokens: 500,
         temperature: 0.7
       })
     });
